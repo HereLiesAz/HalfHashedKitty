@@ -64,6 +64,7 @@ android {
 }
 
 dependencies {
+    implementation("com.github.HereLiesAz.AzNavRail:aznavrail-updates-compat:12.5")
 
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.ktx)

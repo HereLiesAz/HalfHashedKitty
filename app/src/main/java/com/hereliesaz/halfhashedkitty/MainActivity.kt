@@ -1,5 +1,7 @@
 package com.hereliesaz.halfhashedkitty
 
+import com.hereliesaz.aznavrail.updates.AzUpdateChecker
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -64,6 +66,8 @@ class MainActivity : ComponentActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Checks the installed distribution channel without blocking startup.
+        AzUpdateChecker.check(this, "HereLiesAz/HalfHashedKitty")
         // Initialize the Jetpack Compose UI content.
         setContent {
             // Apply the custom application theme (Typography, Colors, Shapes).
