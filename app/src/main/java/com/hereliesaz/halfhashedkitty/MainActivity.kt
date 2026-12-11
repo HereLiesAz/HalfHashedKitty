@@ -67,7 +67,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Checks the installed distribution channel without blocking startup.
-        AzUpdateChecker.check(this, "HereLiesAz/HalfHashedKitty")
+        if (BuildConfig.PUBLISHED_GITHUB_BUILD) {
+            AzUpdateChecker.checkPublishedGitHubBuild(this, "HereLiesAz/HalfHashedKitty")
+        } else {
+            AzUpdateChecker.check(this, "HereLiesAz/HalfHashedKitty")
+        }
         // Initialize the Jetpack Compose UI content.
         setContent {
             // Apply the custom application theme (Typography, Colors, Shapes).

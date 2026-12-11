@@ -13,6 +13,15 @@ tasks.withType<KotlinCompile>().configureEach {
     }
 }
 
+// Published APKs must advertise the same identity as their GitHub asset.
+val publishedVersion = providers.gradleProperty("publishedVersionName").orNull
+val publishedBuild = publishedVersion?.let { name ->
+    require(Regex("[0-9]+(?:\\.[0-9]+){3}").matches(name)) { "Expected a four-part published version" }
+    name.substringAfterLast('.').toInt().also { build ->
+        require(build in 1..2100000000 && build.toString() == providers.gradleProperty("versionBuild").orNull)
+    }
+}
+
 android {
     namespace = "com.hereliesaz.halfhashedkitty"
     compileSdk = 36
@@ -21,8 +30,9 @@ android {
         applicationId = "com.hereliesaz.halfhashedkitty"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = publishedBuild ?: 1
+        versionName = publishedVersion ?: "1.0"
+        buildConfigField("boolean", "PUBLISHED_GITHUB_BUILD", (publishedVersion != null && providers.environmentVariable("GITHUB_EVENT_NAME").orNull == "push").toString())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -64,7 +74,7 @@ android {
 }
 
 dependencies {
-    implementation("com.github.HereLiesAz.AzNavRail:aznavrail-updates-compat:12.5")
+    implementation("com.github.HereLiesAz.AzNavRail:aznavrail-updates-compat:7052fedf07d3235b74c4848ab5284031393c6d5b")
 
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.ktx)
